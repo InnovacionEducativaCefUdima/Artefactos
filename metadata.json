@@ -1,0 +1,6 @@
+{
+  "name": "Repositorio de Artefactos Interactivos",
+  "description": "Diseño, Gestión y Descarga de Tecnología Educativa interactiva para Moodle",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

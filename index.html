@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositorio de Artefactos Interactivos para Moodle</title>
+    <!-- Tailwind CSS para el diseño ágil -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght=300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para iconos minimalistas -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#004D35',   /* PANTONE 343 C */
+                            dark: '#002B1E',      /* PANTONE 627 C */
+                            light: '#f0fdf4',
+                            gray: '#1f2937'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style id="main-styles">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fcfcfc;
+        }
+        /* Custom scrollbar para mantener la estética minimalista */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #004D35;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="text-gray-800 flex flex-col min-h-screen">
+
+    <!-- ESTA SECCIÓN SE REESCRIBE DINÁMICAMENTE AL EXPORTAR PARA GUARDAR LOS CAMBIOS PERMANENTEMENTE -->
+    <script id="database-script">
+        const BASE_ARTEFACTOS_INICIAL = [
+            {
+                "id": "flashcards-active",
+                "titulo": "Flashcards de Evocación Activa",
+                "facultad": "Facultad de Ciencias Sociales y Humanidades",
+                "area": "sociales",
+                "metodologia": "Evocación Espaciada (Active Recall)",
+                "descripcion": "Tarjetas de doble cara interactivas para consolidar conceptos históricos, filosóficos o terminología compleja. Permite autoevaluación inmediata con indicador de dificultad.",
+                "instruccionesMoodle": "Sube el archivo descargado como recurso de archivo en Moodle, o copia el código directamente en una etiqueta/página HTML activando el editor de código de Moodle (< />).",
+                "keywords": ["repaso", "memorización", "evocación"],
+                "codigo": `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flashcards de Aprendizaje Activo</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .perspective-1000 { perspective: 1000px; }
+        .preserve-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+    </style>
+</head>
+<body class="bg-gray-50 p-6 flex flex-col items-center min-h-screen font-sans">
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+        <div class="bg-[#004D35] p-5 text-white text-center">
+            <h1 class="text-xl font-bold tracking-tight">Evocación Activa</h1>
+            <p class="text-xs opacity-90 mt-1">Revisa el concepto y haz clic para voltear la tarjeta</p>
+        </div>
+        <div class="p-6">
+            <div class="flex justify-between items-center mb-6">
+                <span class="text-xs font-semibold bg-gray-100 px-3 py-1 rounded-full text-gray-600" id="counter">Tarjeta 1 de 3</span>
+                <span class="text-xs text-green-700 bg-green-50 px-2 py-1 rounded-md font-medium"><i class="fa-solid fa-brain mr-1"></i> Retención</span>
+            </div>
+            
+            <div class="perspective-1000 w-full h-64 cursor-pointer" onclick="voltearTarjeta()">
+                <div id="card-inner" class="preserve-3d duration-500 relative w-full h-full transition-transform">
+                    <!-- Frente -->
+                    <div class="backface-hidden absolute inset-0 bg-white border-2 border-[#004D35] rounded-xl flex flex-col justify-center items-center p-6 text-center shadow-sm">
+                        <span class="text-xs uppercase tracking-widest text-[#004D35] font-semibold mb-2">Pregunta / Concepto</span>
+                        <p class="text-lg font-bold text-gray-800" id="card-front">¿Qué define la "Falsabilidad" en el método científico según Karl Popper?</p>
+                        <span class="absolute bottom-4 text-xs text-gray-400"><i class="fa-solid fa-arrows-rotate mr-1"></i> Haz clic para revelar respuesta</span>
+                    </div>
+                    <!-- Reverso -->
+                    <div class="backface-hidden rotate-y-180 absolute inset-0 bg-gray-50 border-2 border-dashed border-[#004D35] rounded-xl flex flex-col justify-center items-center p-6 text-center shadow-sm">
+                        <span class="text-xs uppercase tracking-widest text-emerald-700 font-semibold mb-2">Explicación</span>
+                        <p class="text-sm text-gray-700 leading-relaxed" id="card-back">La propiedad de una teoría científica de poder ser sometida a pruebas empíricas que demuestren, potencialmente, su falsedad mediante un contraejemplo observable.</p>
+                        <span class="absolute bottom-4 text-xs text-gray-400"><i class="fa-solid fa-arrows-rotate mr-1"></i> Clic para volver a la pregunta</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex justify-between mt-8 space-x-3">
+                <button onclick="anterior()" class="px-4 py-2 border border-gray-200 text-gray-600 hover:bg-gray-50 rounded-xl transition text-sm flex-1"><i class="fa-solid fa-chevron-left mr-2"></i> Anterior</button>
+                <button onclick="siguiente()" class="px-4 py-2 bg-[#004D35] text-white hover:bg-[#002B1E] rounded-xl transition text-sm flex-1">Siguiente <i class="fa-solid fa-chevron-right ml-2"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cards = [
+            {q: '¿Qué define la "Falsabilidad" en el método científico?', a: 'La propiedad de una teoría de poder ser sometida a pruebas que puedan refutarla.'},
+            {q: '¿Cuál es el principio fundamental de la "Evocación Activa"?', a: 'Forzar al cerebro a recuperar información de la memoria para fortalecer las conexiones sinápticas.'},
+            {q: '¿Cuál es el beneficio de la repetición espaciada?', a: 'Interrumpe la curva del olvido de Ebbinghaus, distribuyendo repasos en intervalos crecientes.'}
+        ];
+        let index = 0;
+        let isFlipped = false;
+
+        function voltearTarjeta() {
+            isFlipped = !isFlipped;
+            document.getElementById('card-inner').style.transform = isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)';
+        }
+
+        function actualizar() {
+            isFlipped = false;
+            document.getElementById('card-inner').style.transform = 'rotateY(0deg)';
+            setTimeout(() => {
+                document.getElementById('card-front').innerText = cards[index].q;
+                document.getElementById('card-back').innerText = cards[index].a;
+                document.getElementById('counter').innerText = \`Tarjeta \${index + 1} de \${cards.length}\`;
+            }, 150);
+        }
+
+        function siguiente() {
+            index = (index + 1) % cards.length;
+            actualizar();
+        }
+
+        function anterior() {
+            index = (index - 1 + cards.length) % cards.length;
+            actualizar();
+        }
+    <\/script>
+</body>
+</html>`
+            },
+            {
+                "id": "carbon-calc",
+                "titulo": "Simulador de Huella Ecológica",
+                "facultad": "Escuela de Ciencias Técnicas e Ingeniería",
+                "area": "ingenieria",
+                "metodologia": "Aprendizaje Basado en Retos (Cálculo de Impacto)",
+                "descripcion": "Simulador numérico simplificado que calcula la emisión de CO2 anual a partir de hábitos cotidianos de transporte, dieta e higiene. Genera retroalimentación de remediación.",
+                "instruccionesMoodle": "Sube el archivo HTML interactivo. Es excelente para detonar foros de discusión en Moodle pidiendo a los estudiantes que compartan sus métricas y compromisos de reducción.",
+                "keywords": ["sostenibilidad", "ecología", "calculadora"],
+                "codigo": `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Ecológica Curricular</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 p-6 flex flex-col items-center min-h-screen font-sans">
+    <div class="max-w-lg w-full bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden">
+        <div class="bg-[#004D35] p-6 text-white text-center">
+            <div class="w-12 h-12 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-leaf text-2xl text-emerald-300"></i>
+            </div>
+            <h1 class="text-xl font-bold">Simulador de Impacto de Carbono</h1>
+            <p class="text-xs opacity-90 mt-1">Sustentabilidad y Análisis de Datos Críticos</p>
+        </div>
+        <div class="p-6 space-y-6">
+            <!-- Transporte -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2 flex justify-between">
+                    <span>🚗 Uso de transporte semanal (km)</span>
+                    <span id="transporte-val" class="text-emerald-700 font-bold">100 km</span>
+                </label>
+                <input type="range" id="transporte" min="0" max="500" value="100" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#004D35]" oninput="calcular()">
+            </div>
+
+            <!-- Dieta -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2">🥩 Dieta Alimentaria Predominante</label>
+                <select id="dieta" class="w-full border border-gray-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-[#004D35]" onchange="calcular()">
+                    <option value="alta-carne">Alta en Carnes Rojas y Procesados</option>
+                    <option value="moderada">Dieta Omnívora Moderada</option>
+                    <option value="vegetariana">Vegetariana / Baja en huella de carbono</option>
+                    <option value="vegana">100% Vegana / Base vegetal</option>
+                </select>
+            </div>
+
+            <!-- Electricidad -->
+            <div>
+                <label class="block text-sm font-semibold text-gray-700 mb-2 flex justify-between">
+                    <span>🔌 Gasto Eléctrico Mensual Promedio</span>
+                    <span id="electricidad-val" class="text-emerald-700 font-bold">150 kWh</span>
+                </label>
+                <input type="range" id="electricidad" min="20" max="600" value="150" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-[#004D35]" oninput="calcular()">
+            </div>
+
+            <!-- Dashboard de Resultados -->
+            <div class="bg-gray-50 p-5 rounded-2xl border border-gray-100 text-center">
+                <span class="text-xs uppercase tracking-wider text-gray-500 font-semibold block">Tu Huella de Carbono Estimada</span>
+                <span id="resultado" class="text-4xl font-extrabold text-gray-800 my-2 block">1.8 <span class="text-base font-normal text-gray-500">Ton CO₂eq / año</span></span>
+                <div id="diagnostico" class="text-xs text-amber-700 bg-amber-50 py-2 px-3 rounded-lg mt-3 inline-block font-medium">Equivale a la media sostenible global. ¡Sigue mejorando!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calcular() {
+            const km = parseFloat(document.getElementById('transporte').value);
+            const dieta = document.getElementById('dieta').value;
+            const kwh = parseFloat(document.getElementById('electricidad').value);
+
+            document.getElementById('transporte-val').innerText = km + ' km';
+            document.getElementById('electricidad-val').innerText = kwh + ' kWh';
+
+            let factorDieta = 1.5;
+            if (dieta === 'alta-carne') factorDieta = 2.5;
+            if (dieta === 'vegetariana') factorDieta = 0.8;
+            if (dieta === 'vegana') factorDieta = 0.5;
+
+            const co2Transporte = (km * 52 * 0.12) / 1000; 
+            const co2Electricidad = (kwh * 12 * 0.35) / 1000; 
+            const co2Dieta = factorDieta;
+
+            const total = (co2Transporte + co2Electricidad + co2Dieta).toFixed(2);
+            document.getElementById('resultado').innerHTML = \`\${total} <span class="text-base font-normal text-gray-500">Ton CO₂eq / año</span>\`;
+
+            const diagnostico = document.getElementById('diagnostico');
+            if (total < 1.5) {
+                diagnostico.innerText = "¡Excelente! Tu consumo está alineado con los Acuerdos de París.";
+                diagnostico.className = "text-xs text-green-700 bg-green-50 py-2 px-3 rounded-lg mt-3 inline-block font-medium";
+            } else if (total < 3.0) {
+                diagnostico.innerText = "Consumo moderado. Intenta reducir viajes en coche personal o transitar a energías más limpias.";
+                diagnostico.className = "text-xs text-amber-700 bg-amber-50 py-2 px-3 rounded-lg mt-3 inline-block font-medium";
+            } else {
+                diagnostico.innerText = "Consumo Crítico. Duplicas el límite sugerido para evitar el sobrecalentamiento planetario.";
+                diagnostico.className = "text-xs text-red-700 bg-red-50 py-2 px-3 rounded-lg mt-3 inline-block font-medium";
+            }
+        }
+    <\/script>
+</body>
+</html>`
+            },
+            {
+                "id": "socratic-wheel",
+                "titulo": "Ruleta Socrática de Preguntas",
+                "facultad": "Facultad de Ciencias Jurídicas",
+                "area": "juridicas",
+                "metodologia": "Debate Crítico y Método Socrático",
+                "descripcion": "Generador dinámico de preguntas socráticas estructuradas (clarificación, asunciones, evidencias y consecuencias) para guiar la lectura y el pensamiento crítico en foros sincrónicos y asincrónicos.",
+                "instruccionesMoodle": "Úsalo de forma síncrona en sesiones webconferencia embebiéndolo en una página, o asíncronamente para motivar que el estudiante elija una pregunta aleatoria para responder en un foro evaluado.",
+                "keywords": ["debate", "reflexión", "preguntas"],
+                "codigo": `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruleta Socrática</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 p-6 flex flex-col items-center min-h-screen font-sans">
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl border border-gray-100 overflow-hidden text-center">
+        <div class="bg-[#004D35] p-5 text-white">
+            <h1 class="text-xl font-bold tracking-tight">Preguntas Socráticas</h1>
+            <p class="text-xs opacity-90 mt-1">Fomentando el pensamiento de orden superior</p>
+        </div>
+        <div class="p-6 space-y-6">
+            <div class="relative flex justify-center py-4">
+                <div id="wheel-icon" class="w-24 h-24 bg-green-50 rounded-full border-4 border-[#004D35] flex items-center justify-center text-[#004D35] text-4xl transition-transform duration-1000">
+                    <i class="fa-solid fa-lightbulb"></i>
+                </div>
+            </div>
+
+            <div class="bg-gray-50 p-5 rounded-2xl min-h-[140px] flex flex-col justify-center border border-gray-100">
+                <span id="categoria-pregunta" class="text-xs font-bold uppercase tracking-widest text-[#004D35] mb-2">Listo para reflexionar</span>
+                <p id="pregunta-texto" class="text-base text-gray-700 italic font-medium leading-relaxed">"Haz clic en el botón inferior para lanzar una pregunta que desafíe los fundamentos lógicos."</p>
+            </div>
+
+            <button onclick="lanzarPregunta()" class="w-full py-3 bg-[#004D35] text-white hover:bg-[#002B1E] rounded-xl font-semibold shadow-md hover:shadow-lg transition flex items-center justify-center space-x-2">
+                <i class="fa-solid fa-rotate mr-1"></i>
+                <span>Generar Pregunta Socrática</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const preguntas = [
+            {cat: 'Clarificación', txt: '¿Qué quiere decir exactamente con eso? ¿Podría darnos un ejemplo claro?'},
+            {cat: 'Cuestionamiento de Supuestos', txt: '¿Qué estamos asumiendo aquí? ¿Siempre se aplica este supuesto?'},
+            {cat: 'Exploración de Evidencias', txt: '¿Qué pruebas o hechos sustentan este argumento? ¿Hay razones para dudar de esta evidencia?'},
+            {cat: 'Análisis de Consecuencias', txt: 'Si aceptamos esta premisa, ¿cuáles serían las implicaciones lógicas a largo plazo?'},
+            {cat: 'Puntos de Vista Alternativos', txt: '¿Cómo respondería un grupo de interés opuesto a este mismo planteamiento?'},
+            {cat: 'Metapreguntas', txt: '¿Por qué cree que planteé esta pregunta en particular? ¿Qué nos enseña sobre el problema central?'}
+        ];
+
+        function lanzarPregunta() {
+            const icon = document.getElementById('wheel-icon');
+            icon.style.transform = 'rotate(' + (Math.random() * 360 + 720) + 'deg)';
+            
+            document.getElementById('pregunta-texto').innerText = "Analizando perspectivas lógicas...";
+            document.getElementById('categoria-pregunta').innerText = "Estructurando...";
+
+            setTimeout(() => {
+                const seleccionada = preguntas[Math.floor(Math.random() * preguntas.length)];
+                document.getElementById('categoria-pregunta').innerText = seleccionada.cat;
+                document.getElementById('pregunta-texto').innerText = \`"\${seleccionada.txt}"\`;
+            }, 800);
+        }
+    <\/script>
+</body>
+</html>`
+            },
+            {
+                "id": "grabaciones-ia-opos",
+                "titulo": "Grabaciones formación Inteligencia Artificial",
+                "facultad": "General",
+                "area": "general",
+                "metodologia": "Videoclases y autoestudio",
+                "descripcion": "Módulos de IA: Conceptos básicos, prompting, ecosistemas interactivos y simulacros.",
+                "instruccionesMoodle": "Incrustar como archivo HTML en el curso.",
+                "keywords": ["inteligencia artificial", "educación", "tutoría"],
+                "codigo": `<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grabaciones del Curso</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+</head>
+<body class="bg-white text-gray-800 p-0 font-sans antialiased">
+  <div class="w-full bg-white overflow-hidden">
+    <header class="p-6 border-b border-gray-100 bg-gradient-to-b from-[#e6f0ec] to-white">
+      <div class="flex items-center gap-3">
+        <div class="p-2 bg-[#004d35] rounded-lg text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"><\/path>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl font-bold text-gray-900">Grabaciones formación Inteligencia Artificial</h1>
+          <p class="text-xs text-gray-500 mt-0.5">Haz clic en cualquier sesión para desplegar y reproducir la clase directamente aquí.</p>
+        </div>
+      </div>
+    </header>
+
+    <main class="p-6 space-y-4">
+      <!-- SESIÓN 1 -->
+      <div class="p-4 bg-white border-l-4 border-[#004d35] border-y border-r border-gray-200 rounded-r-lg transition-all">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div>
+            <span class="text-[10px] font-bold text-[#004d35] uppercase tracking-wider">Sesión 1</span>
+            <h3 class="text-sm font-semibold text-gray-900 mt-0.5">Módulo 1. IA. Conceptos básicos y avanzados. Herramientas. Prompting</h3>
+          </div>
+          <button onclick="toggleVideo('player-1', 'npo0zvI3Qu8', this)" class="px-4 py-2 bg-[#004d35] hover:bg-[#003323] text-white text-xs font-semibold rounded-lg shadow-sm transition-colors inline-flex items-center gap-1.5 self-end sm:self-auto shrink-0">
+            <span>Ver grabación</span>
+            <svg class="w-3.5 h-3.5 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"><\/path></svg>
+          </button>
+        </div>
+        <div id="player-1" class="hidden mt-4 transition-all">
+          <div class="relative pt-[56.25%] w-full bg-black rounded-lg overflow-hidden border border-gray-200 shadow-inner">
+            <iframe class="absolute top-0 left-0 w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen><\/iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESIÓN 2 -->
+      <div class="p-4 bg-white border-l-4 border-[#004d35] border-y border-r border-gray-200 rounded-r-lg transition-all">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div>
+            <span class="text-[10px] font-bold text-[#004d35] uppercase tracking-wider">Sesión 2</span>
+            <h3 class="text-sm font-semibold text-gray-900 mt-0.5">Módulo 2. Creación de ecosistemas interactivos y presentaciones inmersiva</h3>
+          </div>
+          <button onclick="toggleVideo('player-2', 'qrBC8uSjsNI', this)" class="px-4 py-2 bg-[#004d35] hover:bg-[#003323] text-white text-xs font-semibold rounded-lg shadow-sm transition-colors inline-flex items-center gap-1.5 self-end sm:self-auto shrink-0">
+            <span>Ver grabación</span>
+            <svg class="w-3.5 h-3.5 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"><\/path></svg>
+          </button>
+        </div>
+        <div id="player-2" class="hidden mt-4 transition-all">
+          <div class="relative pt-[56.25%] w-full bg-black rounded-lg overflow-hidden border border-gray-200 shadow-inner">
+            <iframe class="absolute top-0 left-0 w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen><\/iframe>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESIÓN 3 -->
+      <div class="p-4 bg-white border-l-4 border-[#004d35] border-y border-r border-gray-200 rounded-r-lg transition-all">
+        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+          <div>
+            <span class="text-[10px] font-bold text-[#004d35] uppercase tracking-wider">Sesión 3</span>
+            <h3 class="text-sm font-semibold text-gray-900 mt-0.5">Módulo 3. Simulacros. Tests. Gemas</h3>
+          </div>
+          <button onclick="toggleVideo('player-3', 'zxgfoUl5Jhg', this)" class="px-4 py-2 bg-[#004d35] hover:bg-[#003323] text-white text-xs font-semibold rounded-lg shadow-sm transition-colors inline-flex items-center gap-1.5 self-end sm:self-auto shrink-0">
+            <span>Ver grabación</span>
+            <svg class="w-3.5 h-3.5 transform transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"><\/path></svg>
+          </button>
+        </div>
+        <div id="player-3" class="hidden mt-4 transition-all">
+          <div class="relative pt-[56.25%] w-full bg-black rounded-lg overflow-hidden border border-gray-200 shadow-inner">
+            <iframe class="absolute top-0 left-0 w-full h-full" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen><\/iframe>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function toggleVideo(playerId, youtubeId, button) {
+      const container = document.getElementById(playerId);
+      const iframe = container.querySelector('iframe');
+      const icon = button.querySelector('svg');
+      const textSpan = button.querySelector('span');
+
+      if (container.classList.contains('hidden')) {
+        iframe.src = "https://www.youtube-nocookie.com/embed/" + youtubeId + "?autoplay=1&rel=0&modestbranding=1";
+        container.classList.remove('hidden');
+        icon.classList.add('rotate-180');
+        textSpan.textContent = 'Ocultar vídeo';
+        button.classList.replace('bg-[#004d35]', 'bg-gray-600');
+        button.classList.replace('hover:bg-[#003323]', 'hover:bg-gray-700');
+      } else {
+        iframe.src = '';
+        container.classList.add('hidden');
+        icon.classList.remove('rotate-180');
+        textSpan.textContent = 'Ver grabación';
+        button.classList.replace('bg-gray-600', 'bg-[#004d35]');
+        button.classList.replace('hover:bg-gray-700', 'hover:bg-[#003323]');
+      } 
+    }
+  <\/script>
+</body>
+</html>`
+            }
+        ];
+        
+        // CONFIGURACIÓN DE SEGURIDAD INTERNA
+        const CONFIG_SISTEMA_INICIAL = {
+            hashClave: "moodle2026"
+        };
+    </script>
+
+    <header class="bg-[#002B1E] text-white shadow-md py-5 px-6">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-[#004D35] flex items-center justify-center border border-white/20">
+                    <i class="fa-solid fa-cubes text-xl text-emerald-300"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold leading-none">Repositorio de artefactos de Udima</h1>
+                    <p class="text-xs text-gray-300 mt-1">Diseño, Gestión y Descarga de Tecnología Educativa</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto">
+                <div class="relative w-full sm:w-64">
+                    <!-- ATRIBUTOS ESTRUCTURADOS PARA EVITAR AUTOCOMPLETADO DE NAVEGADORES -->
+                    <input 
+                        type="text" 
+                        id="search-input"
+                        oninput="filtrarArtefactos()"
+                        placeholder="Buscar por metodología, facultad..." 
+                        autocomplete="new-search-query"
+                        name="secure_search_field_no_fill"
+                        class="w-full bg-[#004D35] border border-[#004d35] text-white placeholder-gray-300 rounded-xl py-2 px-4 pl-10 text-sm focus:outline-none focus:border-emerald-400 focus:bg-[#002B1E] transition-all"
+                    >
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-gray-300 text-xs"></i>
+                </div>
+                
+                <button id="btn-auth-trigger" onclick="abrirModalPassword()" class="w-full sm:w-auto px-4 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-xl text-xs font-semibold flex items-center justify-center space-x-2 transition shadow-md">
+                    <i id="auth-icon" class="fa-solid fa-lock"></i>
+                    <span id="auth-btn-text">Gestión Docente</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section id="admin-panel" class="hidden bg-white border-b border-gray-200 transition-all duration-300">
+        <div class="max-w-7xl mx-auto p-6 md:p-8">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center border-b border-gray-100 pb-4 mb-6">
+                <div>
+                    <h2 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                        <i class="fa-solid fa-gears text-[#004D35]"></i>
+                        Panel de Control Pedagógico <span class="text-xs bg-red-100 text-red-800 px-2 py-0.5 rounded font-bold uppercase">Modo Editor</span>
+                    </h2>
+                    <p class="text-xs text-gray-500">Crea nuevos artefactos interactivos, define categorías y genera la compilación final segura.</p>
+                </div>
+                <div class="mt-4 md:mt-0 flex flex-wrap gap-2">
+                    
+                    <!-- Formulario aislado para evitar que los gestores de contraseñas detecten el buscador -->
+                    <form onsubmit="event.preventDefault();" class="flex items-center bg-gray-100 px-3 py-1 rounded-xl border border-gray-200 mr-2">
+                        <label class="text-[10px] font-bold text-gray-500 uppercase mr-2">Nueva clave:</label>
+                        <input type="text" name="fake_user_to_bypass" style="display:none;" autocomplete="username" value="moodle-admin">
+                        <input type="password" id="input-nueva-clave" autocomplete="new-password" placeholder="••••••••" class="bg-white border border-gray-200 rounded px-2 py-1 text-xs focus:outline-none w-28">
+                        <button type="button" onclick="cambiarClaveAdmin()" class="ml-1 px-2 py-1 bg-gray-700 text-white rounded text-[10px] font-bold hover:bg-gray-800 transition">Establecer</button>
+                    </form>
+
+                    <button onclick="exportarHubActualizado()" class="px-4 py-2 bg-[#004D35] hover:bg-[#002B1E] text-white text-xs font-bold rounded-xl shadow-md flex items-center gap-2 transition">
+                        <i class="fa-solid fa-file-export"></i>
+                        <span>Exportar Repositorio Actualizado (.html)</span>
+                    </button>
+                    <button onclick="bloquearAcceso()" class="px-4 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-semibold rounded-xl transition">
+                        Bloquear Edición
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Formulario de Añadir Artefacto -->
+            <form id="form-nuevo-artefacto" onsubmit="crearArtefacto(event)" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="space-y-4 md:col-span-2">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Título del Artefacto *</label>
+                            <input required type="text" id="art-titulo" placeholder="Ej: Simulador Bayesiano de Probabilidades" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-[#004D35] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Facultad o Departamento (Opcional)</label>
+                            <input type="text" id="art-facultad" placeholder="Ej: Ciencias de la Salud / Ingeniería" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-[#004D35] focus:outline-none">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Metodología Pedagógica (Opcional)</label>
+                            <input type="text" id="art-metodologia" placeholder="Ej: Aprendizaje Basado en Indagación" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-[#004D35] focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Etiqueta / Área *</label>
+                            <div class="flex gap-1">
+                                <select id="art-area" class="flex-grow border border-gray-200 rounded-xl px-2 py-2 text-xs focus:ring-1 focus:ring-[#004D35] focus:outline-none">
+                                    <option value="juridicas">Facultad de Ciencias Jurídicas</option>
+                                    <option value="sociales">Facultad de Ciencias Sociales y Humanidades</option>
+                                    <option value="economicas">Facultad de Ciencias Económicas y Empresariales</option>
+                                    <option value="salud">Facultad de Ciencias de la Salud y la Educación</option>
+                                    <option value="ingenieria">Escuela de Ciencias Técnicas e Ingeniería</option>
+                                    <option value="general">General</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Palabras Clave (Opcional, Máximo 3, separadas por comas)</label>
+                        <input type="text" id="art-keywords" placeholder="Ej: inteligencia artificial, educación, gamificación" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-[#004D35] focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Descripción Didáctica Corta *</label>
+                        <textarea required id="art-descripcion" rows="2" placeholder="Describe brevemente el alcance de la aplicación y la competencia de aprendizaje que potencia en el estudiante." class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-[#004D35] focus:outline-none resize-none"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-gray-600 uppercase mb-1">Instrucciones de Integración para Moodle *</label>
+                        <textarea required id="art-moodle-inst" rows="2" placeholder="Ej: Para insertar, suba este HTML como archivo y elija Mostrar: En ventana emergente." class="w-full border border-gray-200 rounded-xl px-3 py-2 text-xs focus:ring-1 focus:ring-[#004D35] focus:outline-none resize-none"></textarea>
+                    </div>
+                </div>
+
+                <div class="flex flex-col space-y-4">
+                    <div class="flex-grow flex flex-col">
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="block text-xs font-bold text-gray-600 uppercase">Código HTML Completo y Autocontenido *</label>
+                            <button type="button" onclick="cargarPlantillaCodigo()" class="text-[10px] text-emerald-700 hover:underline">Cargar plantilla base</button>
+                        </div>
+                        <textarea required id="art-codigo" class="flex-grow w-full border border-gray-200 rounded-xl p-3 font-mono text-[10px] text-gray-700 focus:ring-1 focus:ring-[#004D35] focus:outline-none min-h-[220px]" placeholder="<!DOCTYPE html>&#10;<html>&#10;<head>...<script src='https://cdn.tailwindcss.com'></script></head>&#10;<body>...</body>&#10;</html>"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow transition flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-plus"></i>
+                        <span>Registrar y Añadir al Hub</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto p-6 md:p-8 space-y-8">
+        
+        <div class="flex flex-wrap items-center gap-2 pb-2 border-b border-gray-100" id="contenedor-categorias">
+            <!-- Menú estático de navegación -->
+        </div>
+
+        <div id="grid-artefactos" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Muro dinámico de artefactos -->
+        </div>
+
+
+    </main>
+
+    <!-- Modal de Contraseña / Desbloqueo -->
+    <div id="modal-password" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full p-6 animate-in fade-in duration-200 text-center">
+            <div class="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center mx-auto mb-4 text-[#004D35]">
+                <i class="fa-solid fa-shield-halved text-xl"></i>
+            </div>
+            <h3 class="text-base font-bold text-gray-800 mb-1">Acceso de Gestión Docente</h3>
+            <p class="text-xs text-gray-500 mb-4 leading-relaxed">Por favor, introduce la clave de acceso para activar las capacidades de edición y creación de artefactos.</p>
+            
+            <form onsubmit="event.preventDefault(); verificarPasswordAdmin();" class="space-y-3">
+                <input type="text" name="fake_moodle_user" style="display:none;" autocomplete="username" value="profesor-udima">
+                <input type="password" id="input-password-eval" autocomplete="current-password" placeholder="Clave de seguridad" class="w-full border border-gray-200 rounded-xl px-3 py-2 text-sm focus:ring-1 focus:ring-[#004D35] focus:outline-none text-center">
+                <div id="password-error-msg" class="text-[11px] text-red-600 font-medium hidden">Contraseña incorrecta. Inténtalo de nuevo.</div>
+                
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="cerrarModalPassword()" class="w-1/2 py-2 bg-gray-100 hover:bg-gray-200 text-gray-600 text-xs font-semibold rounded-xl transition">Cancelar</button>
+                    <button type="submit" class="w-1/2 py-2 bg-[#004D35] hover:bg-[#002B1E] text-white text-xs font-semibold rounded-xl transition">Desbloquear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Detalle del Artefacto -->
+    <div id="modal-detalle" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-5xl w-full h-[90vh] flex flex-col overflow-hidden animate-in fade-in duration-200">
+            <div class="bg-[#002B1E] text-white p-5 flex justify-between items-center">
+                <div>
+                    <span id="modal-facultad" class="text-xs uppercase tracking-widest text-emerald-300 font-semibold">FACULTAD</span>
+                    <h2 id="modal-titulo" class="text-xl font-bold leading-tight">Título del Artefacto</h2>
+                </div>
+                <button onclick="cerrarModal()" class="text-gray-300 hover:text-white transition text-xl px-2">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <div class="flex-grow flex flex-col md:flex-row overflow-hidden">
+                <div class="w-full md:w-3/5 bg-gray-100 flex flex-col border-r border-gray-100 h-1/2 md:h-full">
+                    <div class="bg-gray-200/50 py-1.5 px-4 text-xs font-semibold text-gray-600 flex justify-between items-center">
+                        <span><i class="fa-solid fa-laptop mr-1"></i> Previsualización en Vivo</span>
+                        <span class="text-[10px] bg-green-100 text-green-800 px-2 py-0.5 rounded-full font-bold">Interactivo</span>
+                    </div>
+                    <iframe id="modal-iframe" class="w-full flex-grow border-none bg-white"></iframe>
+                </div>
+
+                <div class="w-full md:w-2/5 p-6 overflow-y-auto space-y-6 flex flex-col justify-between h-1/2 md:h-full bg-white">
+                    <div class="space-y-4">
+                        <div>
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Metodología Recomendada</span>
+                            <p id="modal-metodologia" class="text-xs text-gray-800 font-semibold mt-0.5">Metodología activa</p>
+                        </div>
+                        <div id="modal-keywords-container" class="hidden">
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider block mb-1">Palabras Clave</span>
+                            <div id="modal-keywords" class="flex flex-wrap gap-1.5"></div>
+                        </div>
+                        <div>
+                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Descripción Pedagógica</span>
+                            <p id="modal-descripcion" class="text-xs text-gray-600 leading-relaxed mt-1">Breve descripción pedagógica para facilitar el autoaprendizaje del docente.</p>
+                        </div>
+                        <div class="bg-yellow-50/50 p-4 rounded-xl border border-yellow-100">
+                            <span class="text-xs font-bold text-yellow-800 uppercase flex items-center tracking-wider">
+                                <i class="fa-solid fa-circle-exclamation mr-1.5"></i> Integración Curricular en Moodle
+                            </span>
+                            <p id="modal-moodle-inst" class="text-[11px] text-yellow-900/90 leading-relaxed mt-1.5">Instrucciones precisas de implementación en la plataforma virtual.</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2 pt-4 border-t border-gray-100">
+                        <button id="btn-copiar-codigo" class="w-full py-2.5 bg-gray-100 hover:bg-gray-200 text-gray-800 text-xs font-semibold rounded-xl transition flex items-center justify-center space-x-2">
+                            <i class="fa-solid fa-code"></i>
+                            <span>Copiar Código de Moodle</span>
+                        </button>
+                        <button id="btn-descargar-archivo" class="w-full py-2.5 bg-[#004D35] hover:bg-[#002B1E] text-white text-xs font-semibold rounded-xl transition flex items-center justify-center space-x-2 shadow-md">
+                            <i class="fa-solid fa-download"></i>
+                            <span>Descargar Archivo .HTML</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Feedback Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-gray-900 text-white text-xs py-3 px-5 rounded-xl shadow-2xl flex items-center space-x-2 opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <i class="fa-solid fa-circle-check text-green-400 text-sm"></i>
+        <span id="toast-message">Operación realizada con éxito.</span>
+    </div>
+
+    <!-- Footer institucional -->
+    <footer class="bg-gray-100 border-t border-gray-200 py-6 px-6 text-center text-xs text-gray-500 mt-12">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <p>© 2026 Repositorio de Artefactos Interactivos.</p>
+        </div>
+    </footer>
+
+    <script id="main-script">
+        let ARTEFACTOS = [];
+        let CONFIG_SISTEMA = { hashClave: "moodle2026" };
+        let categoriaSeleccionada = 'all';
+        let isAdminUnlocked = false;
+
+        // Inicializador seguro: Carga datos de la constante física y añade los borradores locales
+        function inicializarBaseDatos() {
+            // 1. Cargar la base de datos fija del archivo
+            ARTEFACTOS = [...BASE_ARTEFACTOS_INICIAL];
+            CONFIG_SISTEMA = {...CONFIG_SISTEMA_INICIAL};
+            
+            // 2. Cargar BORRADORES locales del navegador del editor si existen (Persistencia local para el creador)
+            const borradoresGuardados = localStorage.getItem('udima_artefactos_borradores');
+            if (borradoresGuardados) {
+                try {
+                    const adicionales = JSON.parse(borradoresGuardados);
+                    adicionales.forEach(art => {
+                        // Evita duplicar elementos si ya se exportaron y se volvieron a subir integrados
+                        if (!ARTEFACTOS.some(a => a.id === art.id)) {
+                            ARTEFACTOS.push(art);
+                        }
+                    });
+                } catch(e) {
+                    console.error("Error al procesar borradores locales:", e);
+                }
+            }
+
+            actualizarScriptDom();
+        }
+
+        // Sincroniza el array en memoria directo al script del DOM y guarda el borrador en localStorage local
+        function actualizarScriptDom() {
+            const scriptTag = document.getElementById('database-script');
+            if (!scriptTag) return;
+            const serialized = JSON.stringify(ARTEFACTOS, null, 4);
+            const serializedConfig = JSON.stringify(CONFIG_SISTEMA, null, 4);
+            
+            // Re-escribe el bloque físico del DOM (esencial para que se descargue actualizado al exportar)
+            scriptTag.textContent = `\n        const BASE_ARTEFACTOS_INICIAL = ${serialized};\n        const CONFIG_SISTEMA_INICIAL = ${serializedConfig};\n    `;
+            
+            // Guarda en la memoria de este navegador exclusivamente los artefactos que NO venían en el archivo original
+            // para que el docente pueda recargar Moodle, seguir editando y no perder el trabajo antes de exportar.
+            const borradoresParaGuardar = ARTEFACTOS.filter(art => !BASE_ARTEFACTOS_INICIAL.some(a => a.id === art.id));
+            localStorage.setItem('udima_artefactos_borradores', JSON.stringify(borradoresParaGuardar));
+        }
+
+        // CONTROL DE ACCESO
+        function abrirModalPassword() {
+            if (isAdminUnlocked) {
+                toggleAdminPanel();
+                return;
+            }
+            document.getElementById('input-password-eval').value = '';
+            document.getElementById('password-error-msg').classList.add('hidden');
+            document.getElementById('modal-password').classList.remove('hidden');
+            document.getElementById('input-password-eval').focus();
+        }
+
+        // Cierra el panel de contraseñas de manera segura
+        function cerrarModalPassword() {
+            document.getElementById('modal-password').classList.add('hidden');
+        }
+
+        function verificarPasswordAdmin() {
+            const inputVal = document.getElementById('input-password-eval').value;
+            const errorMsg = document.getElementById('password-error-msg');
+
+            if (inputVal === CONFIG_SISTEMA.hashClave) {
+                isAdminUnlocked = true;
+                cerrarModalPassword();
+                
+                const authBtn = document.getElementById('btn-auth-trigger');
+                authBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+                authBtn.classList.add('bg-red-700', 'hover:bg-red-800');
+                
+                document.getElementById('auth-icon').className = "fa-solid fa-lock-open";
+                document.getElementById('auth-btn-text').innerText = "Cerrar Panel";
+                
+                document.getElementById('admin-panel').classList.remove('hidden');
+                mostrarBotonesEliminar(true);
+                showToast("Acceso desbloqueado. Sus nuevos artefactos se guardarán localmente.");
+            } else {
+                errorMsg.classList.remove('hidden');
+                const inputEl = document.getElementById('input-password-eval');
+                inputEl.classList.add('border-red-500', 'animate-bounce');
+                setTimeout(() => {
+                    inputEl.classList.remove('border-red-500', 'animate-bounce');
+                }, 500);
+            }
+        }
+
+        function bloquearAcceso() {
+            isAdminUnlocked = false;
+            document.getElementById('admin-panel').classList.add('hidden');
+            
+            const authBtn = document.getElementById('btn-auth-trigger');
+            authBtn.classList.remove('bg-red-700', 'hover:bg-red-800');
+            authBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+            
+            document.getElementById('auth-icon').className = "fa-solid fa-lock";
+            document.getElementById('auth-btn-text').innerText = "Gestión Docente";
+            
+            mostrarBotonesEliminar(false);
+            showToast("Edición bloqueada de forma segura.");
+        }
+
+        function cambiarClaveAdmin() {
+            if (!isAdminUnlocked) return;
+            
+            const nuevaClave = document.getElementById('input-nueva-clave').value.trim();
+            if (nuevaClave.length < 4) {
+                showToast("La clave debe tener al menos 4 caracteres.");
+                return;
+            }
+
+            CONFIG_SISTEMA.hashClave = nuevaClave;
+            actualizarScriptDom();
+            document.getElementById('input-nueva-clave').value = '';
+            showToast("Nueva clave configurada. Recuerda exportar para guardarla.");
+        }
+
+        function renderizarMenuCategorias() {
+            const contenedor = document.getElementById('contenedor-categorias');
+            if (!contenedor) return;
+            let html = '';
+            
+            const categoriasFijas = [
+                { id: 'all', label: 'Todos los artefactos' },
+                { id: 'juridicas', label: 'Facultad de Ciencias Jurídicas' },
+                { id: 'sociales', label: 'Facultad de Ciencias Sociales y Humanidades' },
+                { id: 'economicas', label: 'Facultad de Ciencias Económicas y Empresariales' },
+                { id: 'salud', label: 'Facultad de Ciencias de la Salud y la Educación' },
+                { id: 'ingenieria', label: 'Escuela de Ciencias Técnicas e Ingeniería' },
+                { id: 'general', label: 'General' }
+            ];
+
+            categoriasFijas.forEach(cat => {
+                const activo = categoriaSeleccionada === cat.id;
+                html += `
+                    <button onclick="seleccionarCategoria('${cat.id}')" id="btn-cat-${cat.id}" class="px-4 py-2 text-xs font-semibold rounded-full ${activo ? 'bg-[#004D35] text-white' : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'} transition shadow-sm mb-2 md:mb-0">
+                        ${cat.label}
+                    </button>
+                `;
+            });
+
+            contenedor.innerHTML = html;
+        }
+
+        function renderizarArtefactos() {
+            const grid = document.getElementById('grid-artefactos');
+            if (!grid) return;
+            const searchInput = document.getElementById('search-input');
+            const busqueda = searchInput ? searchInput.value.toLowerCase() : '';
+            
+            grid.innerHTML = '';
+
+            const filtrados = ARTEFACTOS.filter(art => {
+                const coincideCategoria = (categoriaSeleccionada === 'all' || art.area === categoriaSeleccionada);
+                const coincideBusqueda = (
+                    art.titulo.toLowerCase().includes(busqueda) || 
+                    art.descripcion.toLowerCase().includes(busqueda) || 
+                    art.metodologia.toLowerCase().includes(busqueda) ||
+                    art.facultad.toLowerCase().includes(busqueda) ||
+                    (art.keywords && art.keywords.some(kw => kw.toLowerCase().includes(busqueda)))
+                );
+                return coincideCategoria && coincideBusqueda;
+            });
+
+            if (filtrados.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full py-12 text-center text-gray-400">
+                        <i class="fa-solid fa-face-meh text-3xl mb-2"></i>
+                        <p class="text-sm">No encontramos artefactos en este momento.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtrados.forEach(art => {
+                const card = document.createElement('div');
+                card.className = "bg-white border border-gray-200/80 rounded-2xl p-5 hover:shadow-lg transition-all duration-300 flex flex-col justify-between group relative animate-in fade-in duration-300";
+                
+                let keywordsHtml = '';
+                if (art.keywords && art.keywords.length > 0) {
+                    keywordsHtml = `
+                        <div class="flex flex-wrap gap-1.5 mb-3">
+                            ${art.keywords.map(kw => `
+                                <span class="text-[10px] bg-emerald-50 text-[#004D35] px-2 py-0.5 rounded-full font-medium border border-emerald-100/30">
+                                    #${kw}
+                                </span>
+                            `).join('')}
+                        </div>
+                    `;
+                }
+
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-3">
+                            <span class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">${art.facultad || 'General'}</span>
+                        </div>
+                        <h3 class="text-base font-bold text-gray-800 group-hover:text-[#004D35] transition duration-200 mb-1.5">${art.titulo}</h3>
+                        <p class="text-xs text-gray-500 line-clamp-3 leading-relaxed mb-3">${art.descripcion}</p>
+                        ${keywordsHtml}
+                    </div>
+
+                    <div class="space-y-4 pt-4 border-t border-gray-100">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-1.5">
+                                <i class="fa-solid fa-graduation-cap text-[#004D35] text-xs"></i>
+                                <span class="text-[11px] font-medium text-gray-600 truncate max-w-[180px]">${art.metodologia || 'Recurso de uso general'}</span>
+                            </div>
+                            <button onclick="eliminarArtefacto('${art.id}', event)" class="btn-eliminar hidden text-red-500 hover:text-red-700 text-xs p-1" title="Eliminar este artefacto">
+                                <i class="fa-solid fa-trash-can"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="abrirModal('${art.id}')" class="py-2 px-3 bg-gray-50 hover:bg-[#004D35] hover:text-white text-gray-600 font-semibold text-xs rounded-xl transition flex items-center justify-center space-x-1">
+                                <i class="fa-regular fa-eye"></i>
+                                <span>Ver Detalle</span>
+                            </button>
+                            <button onclick="descargarHTMLDirecto('${art.id}')" class="py-2 px-3 border border-gray-200 hover:border-[#004D35] hover:text-[#004D35] text-gray-500 font-semibold text-xs rounded-xl transition flex items-center justify-center space-x-1">
+                                <i class="fa-solid fa-download"></i>
+                                <span>Bajar HTML</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            mostrarBotonesEliminar(isAdminUnlocked);
+        }
+
+        function seleccionarCategoria(cat) {
+            categoriaSeleccionada = cat;
+            renderizeTodo();
+        }
+
+        function filtrarArtefactos() {
+            renderizarArtefactos();
+        }
+
+        function renderizeTodo() {
+            renderizarMenuCategorias();
+            renderizarArtefactos();
+        }
+
+        function abrirModal(id) {
+            const art = ARTEFACTOS.find(a => a.id === id);
+            if (!art) return;
+
+            document.getElementById('modal-titulo').innerText = art.titulo;
+            document.getElementById('modal-facultad').innerText = art.facultad || 'GENERAL';
+            document.getElementById('modal-metodologia').innerText = art.metodologia || 'Recurso de uso general';
+            document.getElementById('modal-descripcion').innerText = art.descripcion;
+            document.getElementById('modal-moodle-inst').innerText = art.instruccionesMoodle;
+
+            const keywordsContainer = document.getElementById('modal-keywords-container');
+            const keywordsDiv = document.getElementById('modal-keywords');
+            if (art.keywords && art.keywords.length > 0) {
+                keywordsContainer.classList.remove('hidden');
+                keywordsDiv.innerHTML = art.keywords.map(kw => `
+                    <span class="text-[10px] bg-emerald-50 text-[#004D35] px-2.5 py-1 rounded-full font-semibold border border-emerald-100/50">#${kw}</span>
+                `).join('');
+            } else {
+                keywordsContainer.classList.add('hidden');
+                keywordsDiv.innerHTML = '';
+            }
+
+            const iframe = document.getElementById('modal-iframe');
+            const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+            iframeDoc.open();
+            iframeDoc.write(art.codigo);
+            iframeDoc.close();
+
+            document.getElementById('btn-copiar-codigo').onclick = function() {
+                copiarCodigoAlPortapapeles(art.codigo);
+            };
+            document.getElementById('btn-descargar-archivo').onclick = function() {
+                descargarHTMLDirecto(art.id);
+            };
+
+            document.getElementById('modal-detalle').classList.remove('hidden');
+        }
+
+        function cerrarModal() {
+            document.getElementById('modal-detalle').classList.add('hidden');
+            const iframe = document.getElementById('modal-iframe');
+            if (iframe) iframe.src = 'about:blank';
+        }
+
+        function copiarCodigoAlPortapapeles(texto) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = texto;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast("Código HTML copiado con éxito. Listo para insertar en Moodle.");
+        }
+
+        function descargarHTMLDirecto(id) {
+            const art = ARTEFACTOS.find(a => a.id === id);
+            if (!art) return;
+
+            const blob = new Blob([art.codigo], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `${art.id}.html`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showToast(`Descargando archivo: ${art.id}.html`);
+        }
+
+        function showToast(mensaje) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            document.getElementById('toast-message').innerText = mensaje;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            
+            setTimeout(() => {
+                toast.classList.remove('opacity-100');
+                toast.classList.add('opacity-0', 'pointer-events-none');
+            }, 3500);
+        }
+
+        function toggleAdminPanel() {
+            const panel = document.getElementById('admin-panel');
+            if (!panel) return;
+            panel.classList.toggle('hidden');
+            
+            const estaAbierto = !panel.classList.contains('hidden');
+            mostrarBotonesEliminar(estaAbierto);
+
+            const authBtnText = document.getElementById('auth-btn-text');
+            const authIcon = document.getElementById('auth-icon');
+
+            if (estaAbierto) {
+                if (authBtnText) authBtnText.innerText = "Cerrar Panel";
+                if (authIcon) authIcon.className = "fa-solid fa-lock-open";
+            } else {
+                if (authBtnText) authBtnText.innerText = "Gestión Docente";
+                if (authIcon) authIcon.className = "fa-solid fa-lock";
+            }
+        }
+
+        function mostrarBotonesEliminar(mostrar) {
+            const botones = document.querySelectorAll('.btn-eliminar');
+            botones.forEach(btn => {
+                if (mostrar) {
+                    btn.classList.remove('hidden');
+                } else {
+                    btn.classList.add('hidden');
+                }
+            });
+        }
+
+        function crearArtefacto(event) {
+            event.preventDefault();
+            if (!isAdminUnlocked) {
+                showToast("Acceso no autorizado.");
+                return;
+            }
+
+            const titulo = document.getElementById('art-titulo').value.trim();
+            const facultad = document.getElementById('art-facultad').value.trim();
+            const metodologia = document.getElementById('art-metodologia').value.trim();
+            const area = document.getElementById('art-area').value;
+            const descripcion = document.getElementById('art-descripcion').value.trim();
+            const instruccionesMoodle = document.getElementById('art-moodle-inst').value.trim();
+            const codigoRaw = document.getElementById('art-codigo').value.trim();
+
+            const keywordsInput = document.getElementById('art-keywords').value.trim();
+            const keywords = keywordsInput ? keywordsInput.split(',')
+                .map(kw => kw.trim().toLowerCase())
+                .filter(kw => kw.length > 0)
+                .slice(0, 3) : [];
+
+            const id = titulo.toLowerCase()
+                .normalize("NFD").replace(/[\u0300-\u036f]/g, "") // quitar acentos
+                .replace(/[^a-z0-9 ]/g, '')
+                .replace(/\s+/g, '-');
+
+            if (ARTEFACTOS.some(art => art.id === id)) {
+                showToast("Ya existe un artefacto con este título. Por favor, cámbialo.");
+                return;
+            }
+
+            const nuevoArtefacto = {
+                id,
+                titulo,
+                facultad,
+                area,
+                metodologia,
+                descripcion,
+                instruccionesMoodle,
+                codigo: codigoRaw,
+                keywords: keywords
+            };
+
+            ARTEFACTOS.push(nuevoArtefacto);
+            actualizarScriptDom();
+            renderizeTodo();
+            
+            const form = document.getElementById('form-nuevo-artefacto');
+            if (form) form.reset();
+            showToast(`Artefacto "${titulo}" añadido correctamente.`);
+        }
+
+        function eliminarArtefacto(id, event) {
+            event.stopPropagation();
+            if (!isAdminUnlocked) return;
+            
+            ARTEFACTOS = ARTEFACTOS.filter(art => art.id !== id);
+            actualizarScriptDom();
+            renderizeTodo();
+            showToast("Artefacto eliminado correctamente.");
+        }
+
+        function cargarPlantillaCodigo() {
+            if (!isAdminUnlocked) return;
+            const plantilla = `<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevo Artefacto</title>
+    <script src="https://cdn.tailwindcss.com"><\/script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-gray-50 p-6 flex flex-col items-center justify-center min-h-screen">
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl p-6 border border-gray-100 text-center animate-in fade-in duration-200">
+        <i class="fa-solid fa-gamepad text-4xl text-emerald-600 mb-3 animate-pulse"></i>
+        <h1 class="text-xl font-bold text-gray-800">¡Artefacto de Simulación Activa!</h1>
+        <p class="text-xs text-gray-500 mt-2">Personaliza este código HTML agregando tus preguntas o lógica de juego interactivo.</p>
+        <button onclick="interactuar()" class="mt-6 px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 transition">
+            Comenzar Acción
+        </button>
+    </div>
+    <script>
+        function interactuar() {
+            const body = document.querySelector('body');
+            const alertBox = document.createElement('div');
+            alertBox.className = "fixed bottom-5 left-1/2 transform -translate-x-1/2 bg-gray-900 text-white px-4 py-2 rounded-xl text-xs shadow-xl transition-all duration-300";
+            alertBox.innerText = "¡Interacción del estudiante registrada con éxito!";
+            body.appendChild(alertBox);
+            setTimeout(() => alertBox.remove(), 3000);
+        }
+    <\/script>
+</body>
+</html>`;
+            const codInput = document.getElementById('art-codigo');
+            if (codInput) codInput.value = plantilla;
+            showToast("Plantilla cargada en el editor.");
+        }
+
+        // Compila el DOM y exporta el archivo HTML autocontenido final
+        function exportarHubActualizado() {
+            // Sincronizar borradores locales antes de consolidar el archivo
+            actualizarScriptDom();
+
+            // Clonamos el elemento documento para realizar una desinfección total de inyecciones externas de Moodle/Extensiones
+            const clon = document.documentElement.cloneNode(true);
+
+            // 1. Limpieza rigurosa de scripts inyectados en el clon
+            const scripts = clon.querySelectorAll('script');
+            scripts.forEach(script => {
+                const src = script.getAttribute('src') || '';
+                // Mantener únicamente el script de datos, el script principal de control y el script oficial de Tailwind CDN
+                if (script.id !== 'database-script' && script.id !== 'main-script' && !src.includes('cdn.tailwindcss.com')) {
+                    script.remove();
+                }
+            });
+
+            // 2. Limpieza de hojas de estilo link externas (evitar almacenar estilos propios de Moodle en cascada)
+            const links = clon.querySelectorAll('link');
+            const allowedHrefs = [
+                'https://fonts.googleapis.com',
+                'https://fonts.gstatic.com',
+                'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
+            ];
+            links.forEach(link => {
+                const href = link.getAttribute('href') || '';
+                const isAllowed = allowedHrefs.some(allowed => href.startsWith(allowed)) || link.getAttribute('rel') === 'preconnect';
+                if (!isAllowed) {
+                    link.remove();
+                }
+            });
+
+            // 3. Limpieza de bloques de estilos inline que no sean los originales estructurados por nosotros
+            const styles = clon.querySelectorAll('style');
+            styles.forEach(style => {
+                if (style.id !== 'main-styles') {
+                    style.remove();
+                }
+            });
+
+            // 4. Depuración de elementos extraños adheridos al final de la etiqueta body (widgets de accesibilidad, scripts de tracking de Moodle, etc)
+            const body = clon.querySelector('body');
+            if (body) {
+                const allowedIds = ['admin-panel', 'modal-password', 'modal-detalle', 'toast', 'database-script', 'main-script'];
+                const allowedTags = ['HEADER', 'MAIN', 'FOOTER'];
+                
+                Array.from(body.children).forEach(child => {
+                    const id = child.id;
+                    const tag = child.tagName;
+                    const isAllowed = allowedIds.includes(id) || allowedTags.includes(tag);
+                    if (!isAllowed) {
+                        child.remove();
+                    }
+                });
+
+                // Re-establecemos la clase de body original para prevenir cascadas modificadas por extensiones
+                body.className = "text-gray-800 flex flex-col min-h-screen";
+                body.removeAttribute('style');
+            }
+
+            // 5. Restablecer atributos del elemento html raíz para eliminar idiomas inyectados de autotraductores o extensiones de accesibilidad
+            clon.removeAttribute('class');
+            clon.removeAttribute('style');
+
+            // 6. Restablecer todos los estados visuales activos para que el HTML descargado comience cerrado y limpio
+            const adminPanel = clon.querySelector('#admin-panel');
+            if (adminPanel) {
+                adminPanel.className = "hidden bg-white border-b border-gray-200 transition-all duration-300";
+            }
+            
+            const modalPassword = clon.querySelector('#modal-password');
+            if (modalPassword) {
+                modalPassword.className = "fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden";
+            }
+            
+            const modalDetalle = clon.querySelector('#modal-detalle');
+            if (modalDetalle) {
+                modalDetalle.className = "fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden";
+                const iframe = modalDetalle.querySelector('#modal-iframe');
+                if (iframe) iframe.setAttribute('src', 'about:blank');
+            }
+
+            const toast = clon.querySelector('#toast');
+            if (toast) {
+                toast.className = "fixed bottom-6 right-6 bg-gray-900 text-white text-xs py-3 px-5 rounded-xl shadow-2xl flex items-center space-x-2 opacity-0 pointer-events-none transition-all duration-300 z-50";
+            }
+
+            const searchInput = clon.querySelector('#search-input');
+            if (searchInput) {
+                searchInput.value = '';
+            }
+
+            const formNuevo = clon.querySelector('#form-nuevo-artefacto');
+            if (formNuevo) {
+                formNuevo.reset();
+            }
+
+            const authBtn = clon.querySelector('#btn-auth-trigger');
+            if (authBtn) {
+                authBtn.className = "w-full sm:w-auto px-4 py-2 bg-emerald-600 hover:bg-emerald-500 rounded-xl text-xs font-semibold flex items-center justify-center space-x-2 transition shadow-md";
+                const authIcon = authBtn.querySelector('#auth-icon');
+                if (authIcon) authIcon.className = "fa-solid fa-lock";
+                const authText = authBtn.querySelector('#auth-btn-text');
+                if (authText) authText.innerText = "Gestión Docente";
+            }
+
+            const categoriesCont = clon.querySelector('#contenedor-categorias');
+            if (categoriesCont) {
+                categoriesCont.innerHTML = '';
+            }
+
+            const gridArt = clon.querySelector('#grid-artefactos');
+            if (gridArt) {
+                gridArt.innerHTML = '';
+            }
+
+            // 7. Insertar de manera definitiva la base de datos actualizada en el script correspondiente del clon
+            const dbScript = clon.querySelector('#database-script');
+            if (dbScript) {
+                const serialized = JSON.stringify(ARTEFACTOS, null, 4);
+                const serializedConfig = JSON.stringify(CONFIG_SISTEMA, null, 4);
+                dbScript.textContent = `\n        const BASE_ARTEFACTOS_INICIAL = ${serialized};\n        const CONFIG_SISTEMA_INICIAL = ${serializedConfig};\n    `;
+            }
+
+            // Unir doctype limpio y retornar código sanitizado
+            const outputHTML = "<!DOCTYPE html>\n" + clon.outerHTML;
+
+            // Disparar la descarga del Blob limpio
+            const blob = new Blob([outputHTML], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `moodle_artifact_hub_seguro.html`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // Al exportar satisfactoriamente, limpiamos los borradores para sincronizar con la nueva descarga
+            localStorage.removeItem('udima_artefactos_borradores');
+
+            showToast("Hub seguro exportado con éxito. ¡Sube este nuevo archivo a Moodle!");
+        }
+
+        window.onload = function() {
+            inicializarBaseDatos();
+            renderizeTodo();
+            
+            const passInput = document.getElementById('input-password-eval');
+            if (passInput) {
+                passInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        verificarPasswordAdmin();
+                    }
+                });
+            }
+        };
+    </script>
+</body>
+</html>
